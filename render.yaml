@@ -1,23 +1,13 @@
 services:
   - type: web
-    name: telegram-groq-ai-bot
-    runtime: python
-    plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
-    envVars:
-      - key: TELEGRAM_BOT_TOKEN
-        sync: false
-      - key: GROQ_API_KEY
-        sync: false
-      - key: WEBHOOK_SECRET
-        generateValue: true
-      - key: WEBHOOK_URL
-        sync: false
-      - key: GROQ_MODEL
-        value: openai/gpt-oss-20b
-      - key: GROQ_VISION_MODEL
-        value: qwen/qwen3.8-27b
-      - key: MAX_HISTORY_MESSAGES
-        value: "20"
+    name: secret-santa-class
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./static
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
